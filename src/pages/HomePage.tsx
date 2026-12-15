@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { MatchView } from "../components/HomePage/MatchView";
 import { PlayerCard } from "../components/HomePage/PlayerCard";
 import { WorldRulesEditor } from "../components/HomePage/WorldRulesEditor";
-import { autofillRoster, type PlayerDetails } from "../playerDetails";
+import { isValidStartingAllocation, runMatch, type MatchResult } from "../gameSimulation";
+import { autofillRoster, startingAllocation, type PlayerDetails } from "../playerDetails";
 import {
   DEFAULT_PLAYER_COUNT,
   MAX_PLAYER_COUNT,
@@ -36,6 +38,8 @@ export default function HomePage() {
   const [playerCount, setPlayerCount] = useState(String(DEFAULT_PLAYER_COUNT));
   const [rosterSize, setRosterSize] = useState(DEFAULT_PLAYER_COUNT);
   const [playerDetails, setPlayerDetails] = useState<Record<number, PlayerDetails>>({});
+  const [match, setMatch] = useState<MatchResult>();
+  const playButton = useRef<HTMLButtonElement>(null);
   const latestImport = useRef(0);
 
   useEffect(() => {
@@ -101,10 +105,26 @@ export default function HomePage() {
     ? customWorld?.config
     : worlds.find(({ file }) => file === selectedWorld)?.config;
   const activeRules = ruleOverrides[selectedWorld] ?? world?.rulesSet;
+  const roster = validCount ? Array.from({ length: count }, (_, index) => ({
+    name: playerDetails[index]?.name?.trim() || t("pages.home.playerLabel", { number: index + 1 }),
+    stats: startingAllocation(playerDetails[index], activeRules?.skillPointLimit ?? null).map(Number),
+  })) : [];
+  const validAllocation = roster.every(({ stats }) =>
+    isValidStartingAllocation(stats, activeRules?.skillPointLimit ?? null)
+  );
 
   return (
     <main className="home-page">
-      <section className="home-hero">
+      {match && (
+        <MatchView
+          match={match}
+          onReturn={() => {
+            setMatch(undefined);
+            requestAnimationFrame(() => playButton.current?.focus());
+          }}
+        />
+      )}
+      <section className="home-hero" hidden={!!match}>
         <div className="home-hero__content">
           <h1>{t("pages.home.title")}</h1>
           <p>{t("pages.home.intro")}</p>
@@ -126,7 +146,7 @@ export default function HomePage() {
         </section>
       </section>
 
-      <section className="home-rules" aria-labelledby="rules-title">
+      <section className="home-rules" aria-labelledby="rules-title" hidden={!!match}>
         <h2 id="rules-title">{t("pages.home.rulesTitle")}</h2>
         <p>{t("pages.home.rulesDescription")}</p>
         <dl>
@@ -139,7 +159,7 @@ export default function HomePage() {
         </dl>
       </section>
 
-      <section className="home-setup" aria-labelledby="setup">
+      <section className="home-setup" aria-labelledby="setup" hidden={!!match}>
         <h2 id="setup">{t("pages.home.setupTitle")}</h2>
         <p>{t("pages.home.setupDescription")}</p>
         <div className="home-setup__fields">
@@ -214,6 +234,17 @@ export default function HomePage() {
               onClick={() => setPlayerDetails(autofillRoster(playerDetails, count, activeRules?.skillPointLimit ?? null))}
             >
               {t("pages.home.autofillPlayers")}
+            </button>
+            <button
+              ref={playButton}
+              type="button"
+              className="home-roster__play"
+              disabled={!world || !validCount || !validAllocation}
+              onClick={() => {
+                if (world && activeRules) setMatch(runMatch({ ...world, rulesSet: activeRules }, roster));
+              }}
+            >
+              {t("pages.home.play")}
             </button>
           </div>
           {!validCount && <p id="player-count-error" role="status">{t("pages.home.playerCountError")}</p>}

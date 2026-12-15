@@ -11,6 +11,12 @@ export interface PlayerDetails {
   allocation?: string[];
 }
 
+export function startingAllocation(details: PlayerDetails | undefined, limit: number | null) {
+  return details?.allocation ?? playerStats.map((_, index) =>
+    limit === null || index < limit ? "1" : "0"
+  );
+}
+
 const givenNames = ["Ari", "Cleo", "Ellis", "Ira", "Jules", "Kai", "Mika", "Noa", "Remy", "Sage"];
 const surnames = ["Alder", "Ash", "Briar", "Cliff", "Finch", "Flint", "Reed", "Rowan", "Vale", "Wren"];
 const fictionalNames = givenNames.flatMap((first) => surnames.map((last) => `${first} ${last}`));

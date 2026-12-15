@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { playerGenders, playerStats, type PlayerDetails } from "../../playerDetails";
+import { playerGenders, playerStats, startingAllocation, type PlayerDetails } from "../../playerDetails";
 import "../../styles/components/HomePage/playerCard.scss";
 
 interface PlayerCardProps {
@@ -18,9 +18,7 @@ export function PlayerCard({ playerName, hidden, skillPointLimit, details, onCha
   const budgetId = useId();
   const imageUrl = profileUrl.trim();
   const imageFailed = Boolean(imageUrl) && imageUrl === failedUrl;
-  const points = details?.allocation ?? playerStats.map((_, index) =>
-    skillPointLimit === null || index < skillPointLimit ? "1" : "0"
-  );
+  const points = startingAllocation(details, skillPointLimit);
   const spent = points.reduce((total, value) => total + Number(value), 0);
   const remaining = skillPointLimit === null ? null : skillPointLimit - spent;
   const overLimit = remaining !== null && remaining < 0;

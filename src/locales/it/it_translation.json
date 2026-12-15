@@ -69,7 +69,8 @@
         }
       },
       "setupTitle": "Configurazione dell’arena",
-      "setupDescription": "Scegli un mondo e personalizza il tuo gruppo di giocatori. La simulazione è prevista per una versione futura.",
+      "setupDescription": "Scegli un mondo, personalizza il tuo gruppo di giocatori e avvia una partita.",
+      "play": "Gioca",
       "worldLabel": "Mondo predefinito",
       "worldPlaceholder": "Scegli un mondo",
       "importLabel": "Importa regole personalizzate (JSON)",
@@ -101,6 +102,34 @@
       "autofillPlayers": "Compila automaticamente i giocatori",
       "playerCountError": "Inserisci un numero intero da 2 a 50.",
       "playerLabel": "Giocatore {{number}}"
+    },
+    "match": {
+      "returnToSetup": "Torna alla configurazione",
+      "day": "Giorno {{number}}",
+      "morning": "Giorno {{number}}, mattina",
+      "night": "Giorno {{number}}, notte",
+      "recap": "Giorno {{number}}, riepilogo",
+      "survivors_one": "{{count}} superstite",
+      "survivors_other": "{{count}} superstiti",
+      "eliminated": "Eliminati: {{players}}",
+      "challengeSuccess": "Sfida superata.",
+      "challengeFailure": "Sfida fallita.",
+      "event": {
+        "quiet": "Turno di guardia tranquillo",
+        "tiebreaker": "Spareggio nell’arena",
+        "duel": "Duello finale"
+      },
+      "message": {
+        "damage": "{{player}} perde {{amount}} PV.",
+        "heal": "{{player}} recupera {{amount}} PV.",
+        "found": "{{player}} trova {{item}}.",
+        "trade": "{{first}} e {{second}} si scambiano l’equipaggiamento."
+      },
+      "ending": {
+        "winner": "{{players}} vince la partita.",
+        "shared": "I due finalisti si dichiarano il loro amore e condividono la vittoria: {{players}}.",
+        "noWinner": "Entrambi i finalisti muoiono suicidi. Non c’è un vincitore."
+      }
     }
   }
 }

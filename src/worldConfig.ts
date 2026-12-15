@@ -1,3 +1,5 @@
+import { playerStats } from "./playerDetails.ts";
+
 export const DEFAULT_PLAYER_COUNT = 10;
 export const MIN_PLAYER_COUNT = 2;
 export const MAX_PLAYER_COUNT = 50;
@@ -6,12 +8,100 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function readCatalog(value: unknown) {
+function readCatalog(value: unknown): Record<string, unknown>[] {
   if (value === undefined) return [];
   if (!Array.isArray(value) || !value.every(isRecord)) {
     throw new Error("World catalogs must be arrays of objects");
   }
   return value;
+}
+
+type Stat = (typeof playerStats)[number];
+type Target = number | "all";
+type RuleToggle = (typeof ruleToggles)[number];
+type WorldEffect =
+  | { type: "damage" | "heal"; target: Target; amount: number }
+  | { type: "findItem"; target: Target; item: string }
+  | { type: "tradeItems" };
+
+const ruleToggles = ["cooperation", "inventory", "healing", "itemTrading"] as const;
+const eventTypes = ["fight", "resource", "friendly", "environmental"] as const;
+
+function isStat(value: unknown): value is Stat {
+  return playerStats.some((stat) => stat === value);
+}
+
+function isRuleToggle(value: unknown): value is RuleToggle {
+  return ruleToggles.some((rule) => rule === value);
+}
+
+function readName(value: unknown, field: string) {
+  if (typeof value !== "string" || !value.trim()) throw new Error(`Invalid ${field}`);
+  return value.trim();
+}
+
+function readItems(items: unknown, types: unknown) {
+  const itemTypes = readCatalog(types).map(({ type, stat }) => {
+    if (stat !== null && !isStat(stat)) throw new Error("Invalid item type stat");
+    return { type: readName(type, "item type"), stat };
+  });
+  const statsByType = new Map(itemTypes.map(({ type, stat }) => [type, stat]));
+  if (statsByType.size !== itemTypes.length) throw new Error("Duplicate item types");
+
+  const catalog = readCatalog(items).map(({ id, name, type, increment, restores, description }) => {
+    const itemName = readName(name, "item name");
+    const itemType = readName(type, "item type");
+    const stat = statsByType.get(itemType);
+    if (stat === undefined) throw new Error("Unknown item type");
+    if (increment !== 0 && !isPositiveInteger(increment)) throw new Error("Invalid item increment");
+    if (restores !== undefined && (!isPositiveInteger(restores) || stat !== null)) {
+      throw new Error("Invalid consumable HP");
+    }
+    return {
+      id: id === undefined ? itemName : readName(id, "item ID"),
+      name: itemName,
+      type: itemType,
+      stat,
+      increment,
+      restores,
+      description: typeof description === "string" ? description : "",
+    };
+  });
+  if (new Set(catalog.map(({ id }) => id)).size !== catalog.length) throw new Error("Duplicate item IDs");
+  return { items: catalog, itemTypes };
+}
+
+function readEffects(raw: unknown, players: number, itemIds: ReadonlySet<string>): WorldEffect[] {
+  return readCatalog(raw).map(({ type, target, amount, item }) => {
+    if (type === "tradeItems" && players === 2) return { type };
+    if (target !== "all" && (!isPositiveInteger(target) || target > players)) {
+      throw new Error("Invalid event effect target");
+    }
+    if ((type === "damage" || type === "heal") && isPositiveInteger(amount)) return { type, target, amount };
+    if (type === "findItem" && typeof item === "string" && itemIds.has(item)) return { type, target, item };
+    throw new Error("Invalid event effect");
+  });
+}
+
+function readEvents(raw: unknown, itemIds: ReadonlySet<string>) {
+  return readCatalog(raw).map(({ name, type, phase, players, stat, requires = [], outcomes = {} }) => {
+    if (!isPositiveInteger(players) || players > MAX_PLAYER_COUNT) throw new Error("Invalid event size");
+    if (!eventTypes.some((eventType) => eventType === type)) throw new Error("Invalid event type");
+    if (phase !== undefined && phase !== "day" && phase !== "night") throw new Error("Invalid event phase");
+    if (stat !== undefined && !isStat(stat)) throw new Error("Invalid challenge stat");
+    if (!Array.isArray(requires) || !requires.every(isRuleToggle)) throw new Error("Invalid event rule requirements");
+    if (!isRecord(outcomes)) throw new Error("Invalid event outcomes");
+    return {
+      name: readName(name, "event name"),
+      type,
+      phase,
+      players,
+      stat,
+      requires,
+      success: readEffects(outcomes.success, players, itemIds),
+      failure: readEffects(outcomes.failure, players, itemIds),
+    };
+  });
 }
 
 function readToggle(value: unknown) {
@@ -59,12 +149,12 @@ export function parseWorldConfig(value: unknown, fallbackName: string) {
   const cooperation = readToggle(rulesSet.cooperation);
   const inventory = readToggle(rulesSet.inventory);
   const itemTrading = readToggle(rulesSet.itemTrading);
+  const catalog = readItems(items, itemTypes);
 
   return {
     name: name?.trim() ?? fallbackName,
-    events: readCatalog(events),
-    items: readCatalog(items),
-    itemTypes: readCatalog(itemTypes),
+    events: readEvents(events, new Set(catalog.items.map(({ id }) => id))),
+    ...catalog,
     rulesSet: {
       cooperation,
       inventory,

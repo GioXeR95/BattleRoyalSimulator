@@ -69,7 +69,8 @@
         }
       },
       "setupTitle": "Arena setup",
-      "setupDescription": "Choose a world and customize your roster. The simulation is planned.",
+      "setupDescription": "Choose a world, customize your roster, and start a match.",
+      "play": "Play",
       "worldLabel": "World preset",
       "worldPlaceholder": "Choose a world",
       "importLabel": "Import custom rules (JSON)",
@@ -101,6 +102,34 @@
       "autofillPlayers": "Autofill players",
       "playerCountError": "Enter a whole number from 2 to 50.",
       "playerLabel": "Player {{number}}"
+    },
+    "match": {
+      "returnToSetup": "Back to setup",
+      "day": "Day {{number}}",
+      "morning": "Day {{number}} Morning",
+      "night": "Day {{number}} Night",
+      "recap": "Day {{number}} Recap",
+      "survivors_one": "{{count}} survivor",
+      "survivors_other": "{{count}} survivors",
+      "eliminated": "Eliminated: {{players}}",
+      "challengeSuccess": "Challenge succeeded.",
+      "challengeFailure": "Challenge failed.",
+      "event": {
+        "quiet": "Quiet watch",
+        "tiebreaker": "Arena tiebreaker",
+        "duel": "Final duel"
+      },
+      "message": {
+        "damage": "{{player}} loses {{amount}} HP.",
+        "heal": "{{player}} recovers {{amount}} HP.",
+        "found": "{{player}} finds {{item}}.",
+        "trade": "{{first}} and {{second}} trade equipment."
+      },
+      "ending": {
+        "winner": "{{players}} wins the match.",
+        "shared": "The finalists declare their love and share the victory: {{players}}.",
+        "noWinner": "Both finalists die by suicide. There is no winner."
+      }
     }
   }
 }

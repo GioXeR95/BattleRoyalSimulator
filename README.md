@@ -2,14 +2,12 @@
 This project will allow people to create their own battle royal games.
 
 # The idea
-Currently the software is just an idea.
-We plan to use NodeJs to make a singlepage webapp.
-The simulator should allow to import custom rules about the "world" ambient.
+The web app runs battle royale simulations using built-in worlds or imported world rules.
 
-The game will work in 3 parts for each day:
-- Day
+Each day has three parts:
+- Morning
 - Night
-- Resume
+- Recap
 
 The world should define Events with different types:
 - Fight
@@ -45,7 +43,9 @@ Type should be defined as:
 
 ## World presets
 
-[Angry Games](public/game_engines/angry_games.json) is an arena survival preset with day and night events, findable items, and a `rulesSet`. Other worlds can use the same structure with their own event and item catalogs. The homepage loads presets listed in [the world manifest](public/game_engines/manifest.json) and accepts custom JSON files. Edit the selected world's rules in setup or reset them to the values from its JSON file. Edits are kept per world while the setup is open. The roster uses the current skill-point cap. Match rules will take effect when the simulator runs.
+[Angry Games](public/game_engines/angry_games.json) is an arena survival preset with day and night events, findable items, and a `rulesSet`. Other worlds can use the same structure with their own event and item catalogs. The homepage loads presets listed in [the world manifest](public/game_engines/manifest.json) and accepts custom JSON files. Edit the selected world's rules in setup or reset them to the values from its JSON file. Edits are kept per world while the setup is open. **Play** runs the match with the current roster and rules.
+
+Each surviving player gets one encounter per played phase. The arena uses a quiet encounter if no configured event fits, and assigns a tiebreaker if three consecutive days pass without an elimination. The final two duel at the next phase. The duel normally produces one winner, with a 0.25% chance each of a shared victory or an ending with no winner. The final day recaps the phases that were played.
 
 ### Shared `rulesSet` options
 

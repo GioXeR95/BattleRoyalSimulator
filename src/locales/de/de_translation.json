@@ -69,7 +69,8 @@
         }
       },
       "setupTitle": "Arena einrichten",
-      "setupDescription": "Wähle eine Welt und passe dein Teilnehmerfeld an. Die Simulation ist geplant.",
+      "setupDescription": "Wähle eine Welt, passe dein Teilnehmerfeld an und starte ein Spiel.",
+      "play": "Spielen",
       "worldLabel": "Weltvorlage",
       "worldPlaceholder": "Welt auswählen",
       "importLabel": "Eigene Regeln importieren (JSON)",
@@ -101,6 +102,34 @@
       "autofillPlayers": "Spieler automatisch ausfüllen",
       "playerCountError": "Gib eine ganze Zahl zwischen 2 und 50 ein.",
       "playerLabel": "Spieler {{number}}"
+    },
+    "match": {
+      "returnToSetup": "Zurück zur Einrichtung",
+      "day": "Tag {{number}}",
+      "morning": "Tag {{number}} am Morgen",
+      "night": "Tag {{number}} in der Nacht",
+      "recap": "Tag {{number}} im Rückblick",
+      "survivors_one": "{{count}} Überlebender",
+      "survivors_other": "{{count}} Überlebende",
+      "eliminated": "Ausgeschieden: {{players}}",
+      "challengeSuccess": "Herausforderung bestanden.",
+      "challengeFailure": "Herausforderung gescheitert.",
+      "event": {
+        "quiet": "Ruhige Wache",
+        "tiebreaker": "Entscheidung der Arena",
+        "duel": "Finalduell"
+      },
+      "message": {
+        "damage": "{{player}} verliert {{amount}} LP.",
+        "heal": "{{player}} erhält {{amount}} LP zurück.",
+        "found": "{{player}} findet {{item}}.",
+        "trade": "{{first}} und {{second}} tauschen Ausrüstung."
+      },
+      "ending": {
+        "winner": "{{players}} gewinnt das Spiel.",
+        "shared": "Die beiden im Finale gestehen sich ihre Liebe und teilen den Sieg: {{players}}.",
+        "noWinner": "Beide im Finale sterben durch Suizid. Es gibt keinen Sieger."
+      }
     }
   }
 }
