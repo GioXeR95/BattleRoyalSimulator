@@ -19,6 +19,7 @@ export function MatchView({ match, onReturn }: MatchViewProps) {
 
   const list = new Intl.ListFormat(i18n.resolvedLanguage, { type: "conjunction" });
   const groupName = (ids: number[]) => list.format(ids.map((id) => match.names[id]));
+  const engineKey = match.worldId;
 
   return (
     <section className="home-setup match" aria-labelledby="match-title">
@@ -26,7 +27,7 @@ export function MatchView({ match, onReturn }: MatchViewProps) {
         <h1 id="match-title" tabIndex={-1} ref={title}>{match.worldName}</h1>
         <button className="home-world__reset" type="button" onClick={onReturn}>{t("returnToSetup")}</button>
       </div>
-      <p className="match__result">{t(`ending.${match.ending}`, { players: groupName(match.winners) })}</p>
+      <p className="match__result">{t(`${engineKey}.ending.${match.ending}`, { players: groupName(match.winners) })}</p>
       {match.days.map((day, index) => {
         const number = index + 1;
         return (
@@ -36,19 +37,33 @@ export function MatchView({ match, onReturn }: MatchViewProps) {
               <section key={phase}>
                 <h2>{t(phase, { number })}</h2>
                 <ul className="match__encounters">
-                  {day[phase].map((encounter, position) => (
-                    <li key={position}>
-                      <h3>{encounter.event ?? t(`event.${encounter.kind}`)}</h3>
-                      <p>{groupName(encounter.participants)}</p>
-                      {encounter.success !== undefined && (
-                        <p>{t(encounter.success ? "challengeSuccess" : "challengeFailure")}</p>
-                      )}
-                      {encounter.messages.map(({ key, values }, message) => <p key={message}>{t(`message.${key}`, values)}</p>)}
-                      {encounter.eliminated.length > 0 && encounter.kind !== "duel" && (
-                        <p>{t("eliminated", { players: groupName(encounter.eliminated) })}</p>
-                      )}
-                    </li>
-                  ))}
+                  {day[phase].map((encounter, position) => {
+                    const event = encounter.event;
+                    const heading = event?.id
+                      ? t(`${engineKey}.events.${event.id}`, { defaultValue: event.name })
+                      : event?.name ?? t(`${engineKey}.event.${encounter.kind}`);
+                    return (
+                      <li key={position}>
+                        <h3>{heading}</h3>
+                        <p>{groupName(encounter.participants)}</p>
+                        {encounter.success !== undefined && (
+                          <p>{t(`${engineKey}.${encounter.success ? "challengeSuccess" : "challengeFailure"}`)}</p>
+                        )}
+                        {encounter.messages.map((message, index) => {
+                          const values = message.key === "found"
+                            ? {
+                                ...message.values,
+                                item: t(`${engineKey}.items.${message.item.id}`, { defaultValue: message.item.name }),
+                              }
+                            : message.values;
+                          return <p key={index}>{t(`${engineKey}.message.${message.key}`, values)}</p>;
+                        })}
+                        {encounter.eliminated.length > 0 && encounter.kind !== "duel" && (
+                          <p>{t("eliminated", { players: groupName(encounter.eliminated) })}</p>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             ))}

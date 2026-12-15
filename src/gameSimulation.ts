@@ -4,10 +4,9 @@ import { canTradeItems, isPlayerCount, type WorldConfig, type WorldRules } from 
 type Item = WorldConfig["items"][number];
 type Effect = WorldConfig["events"][number]["success"][number];
 type Ending = "winner" | "shared" | "noWinner";
-type MatchMessage = {
-  key: "damage" | "heal" | "found" | "trade";
-  values: Record<string, string | number>;
-};
+type MatchMessage =
+  | { key: "damage" | "heal" | "trade"; values: Record<string, string | number> }
+  | { key: "found"; values: { player: string }; item: Pick<Item, "id" | "name"> };
 
 interface Entrant {
   name: string;
@@ -24,7 +23,7 @@ interface Encounter {
   kind: "world" | "quiet" | "tiebreaker" | "duel";
   participants: number[];
   eliminated: number[];
-  event?: string;
+  event?: { id?: string; name: string };
   success?: boolean;
   messages: MatchMessage[];
 }
@@ -37,6 +36,7 @@ interface MatchDay {
 }
 
 export interface MatchResult {
+  worldId: string;
   worldName: string;
   names: string[];
   days: MatchDay[];
@@ -144,7 +144,7 @@ export function runMatch(world: WorldConfig, entrants: readonly Entrant[], rando
       } else if (effect.type === "findItem") {
         const item = items.get(effect.item);
         if (!item) continue;
-        messages.push({ key: "found", values: { player: player.name, item: item.name } });
+        messages.push({ key: "found", values: { player: player.name }, item });
         if (item.restores !== undefined) {
           heal(player, item.restores, rules, messages);
         } else if (rules.inventory) {
@@ -210,7 +210,7 @@ export function runMatch(world: WorldConfig, entrants: readonly Entrant[], rando
       for (const effect of success ? event.success : event.failure) applyEffect(effect, group, messages);
       encounters.push({
         kind: "world",
-        event: event.name,
+        event: { id: event.id, name: event.name },
         success: stat ? success : undefined,
         participants: group.map(({ id }) => id),
         eliminated: group.filter(({ hp }) => hp === 0).map(({ id }) => id),
@@ -229,6 +229,7 @@ export function runMatch(world: WorldConfig, entrants: readonly Entrant[], rando
   }
 
   return {
+    worldId: world.id,
     worldName: world.name,
     names: players.map(({ name }) => name),
     days,

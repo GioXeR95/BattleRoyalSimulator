@@ -73,13 +73,11 @@
       "play": "Gioca",
       "worldLabel": "Mondo predefinito",
       "worldPlaceholder": "Scegli un mondo",
-      "importLabel": "Importa regole personalizzate (JSON)",
       "worldStatus": {
         "loading": "Caricamento dei mondi predefiniti…",
         "partial": "Non è stato possibile caricare alcuni mondi predefiniti.",
-        "error": "I mondi predefiniti non sono disponibili. Puoi comunque importare regole personalizzate."
+        "error": "I mondi predefiniti non sono disponibili."
       },
-      "importError": "Scegli un file JSON valido per il mondo.",
       "worldSummary": {
         "title": "Regole di {{name}}",
         "catalog": "Eventi: {{events}} · Oggetti: {{items}}",
@@ -112,23 +110,59 @@
       "survivors_one": "{{count}} superstite",
       "survivors_other": "{{count}} superstiti",
       "eliminated": "Eliminati: {{players}}",
-      "challengeSuccess": "Sfida superata.",
-      "challengeFailure": "Sfida fallita.",
-      "event": {
-        "quiet": "Turno di guardia tranquillo",
-        "tiebreaker": "Spareggio nell’arena",
-        "duel": "Duello finale"
-      },
-      "message": {
-        "damage": "{{player}} perde {{amount}} PV.",
-        "heal": "{{player}} recupera {{amount}} PV.",
-        "found": "{{player}} trova {{item}}.",
-        "trade": "{{first}} e {{second}} si scambiano l’equipaggiamento."
-      },
-      "ending": {
-        "winner": "{{players}} vince la partita.",
-        "shared": "I due finalisti si dichiarano il loro amore e condividono la vittoria: {{players}}.",
-        "noWinner": "Entrambi i finalisti muoiono suicidi. Non c’è un vincitore."
+      "angry_game": {
+        "challengeSuccess": "Sfida superata.",
+        "challengeFailure": "Sfida fallita.",
+        "event": {
+          "quiet": "Turno di guardia tranquillo",
+          "tiebreaker": "Spareggio nell’arena",
+          "duel": "Duello finale"
+        },
+        "message": {
+          "damage": "{{player}} perde {{amount}} PV.",
+          "heal": "{{player}} recupera {{amount}} PV.",
+          "found": "{{player}} trova {{item}}.",
+          "trade": "{{first}} e {{second}} si scambiano l’equipaggiamento."
+        },
+        "ending": {
+          "winner": "{{players}} vince la partita.",
+          "shared": "I due finalisti si dichiarano il loro amore e condividono la vittoria: {{players}}.",
+          "noWinner": "Entrambi i finalisti muoiono suicidi. Non c’è un vincitore."
+        },
+        "events": {
+          "contested-supply-cache": "Una scorta contesa",
+          "duel-on-the-causeway": "Duello sul terrapieno",
+          "silhouette-at-the-ridge": "Una sagoma sul crinale",
+          "final-clearing": "L’ultima radura",
+          "abandoned-campsite": "Perlustrare un accampamento abbandonato",
+          "landing-platform-crates": "Casse sulla piattaforma di atterraggio",
+          "old-trail-markers": "Seguire i vecchi segnavia",
+          "drifting-capsule": "Una capsula arriva all’accampamento",
+          "lantern-in-the-ruins": "Una lanterna tra le rovine",
+          "observation-deck-locker": "L’armadietto sulla piattaforma di osservazione",
+          "supplies-by-the-spring": "Provviste vicino alla sorgente",
+          "ravine-capsule": "Recuperare una capsula dal burrone",
+          "share-supplies": "Condividere le provviste",
+          "scout-the-ridge": "Esplorare insieme il crinale",
+          "watchtower-trade": "Scambio alla vecchia torre di guardia",
+          "storm-shelter": "Cercare riparo dalla tempesta",
+          "floodgate-opens": "Si apre la paratoia",
+          "shifting-arena-floor": "Il terreno dell’arena si sposta all’improvviso",
+          "cold-watch": "Fare la guardia al freddo",
+          "quiet-overlook": "Riposarsi al belvedere silenzioso"
+        },
+        "items": {
+          "field-guide": "Guida da campo",
+          "trail-map": "Mappa dei sentieri",
+          "padded-vest": "Gilet imbottito",
+          "reinforced-gloves": "Guanti rinforzati",
+          "lucky-token": "Portafortuna",
+          "scout-badge": "Distintivo da esploratore",
+          "signal-lantern": "Lanterna di segnalazione",
+          "arena-visor": "Visore dell’arena",
+          "ration-pack": "Razione da campo",
+          "medkit": "Kit di pronto soccorso"
+        }
       }
     }
   }

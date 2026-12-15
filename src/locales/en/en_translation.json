@@ -73,13 +73,11 @@
       "play": "Play",
       "worldLabel": "World preset",
       "worldPlaceholder": "Choose a world",
-      "importLabel": "Import custom rules (JSON)",
       "worldStatus": {
         "loading": "Loading world presets…",
         "partial": "Some world presets could not be loaded.",
-        "error": "World presets are unavailable. You can still import custom rules."
+        "error": "World presets are unavailable."
       },
-      "importError": "Choose a valid world JSON file.",
       "worldSummary": {
         "title": "{{name}} rules",
         "catalog": "Events: {{events}} · Items: {{items}}",
@@ -112,23 +110,59 @@
       "survivors_one": "{{count}} survivor",
       "survivors_other": "{{count}} survivors",
       "eliminated": "Eliminated: {{players}}",
-      "challengeSuccess": "Challenge succeeded.",
-      "challengeFailure": "Challenge failed.",
-      "event": {
-        "quiet": "Quiet watch",
-        "tiebreaker": "Arena tiebreaker",
-        "duel": "Final duel"
-      },
-      "message": {
-        "damage": "{{player}} loses {{amount}} HP.",
-        "heal": "{{player}} recovers {{amount}} HP.",
-        "found": "{{player}} finds {{item}}.",
-        "trade": "{{first}} and {{second}} trade equipment."
-      },
-      "ending": {
-        "winner": "{{players}} wins the match.",
-        "shared": "The finalists declare their love and share the victory: {{players}}.",
-        "noWinner": "Both finalists die by suicide. There is no winner."
+      "angry_game": {
+        "challengeSuccess": "Challenge succeeded.",
+        "challengeFailure": "Challenge failed.",
+        "event": {
+          "quiet": "Quiet watch",
+          "tiebreaker": "Arena tiebreaker",
+          "duel": "Final duel"
+        },
+        "message": {
+          "damage": "{{player}} loses {{amount}} HP.",
+          "heal": "{{player}} recovers {{amount}} HP.",
+          "found": "{{player}} finds {{item}}.",
+          "trade": "{{first}} and {{second}} trade equipment."
+        },
+        "ending": {
+          "winner": "{{players}} wins the match.",
+          "shared": "The finalists declare their love and share the victory: {{players}}.",
+          "noWinner": "Both finalists die by suicide. There is no winner."
+        },
+        "events": {
+          "contested-supply-cache": "A contested supply cache",
+          "duel-on-the-causeway": "Duel on the causeway",
+          "silhouette-at-the-ridge": "A silhouette at the ridge",
+          "final-clearing": "The final clearing",
+          "abandoned-campsite": "Search an abandoned campsite",
+          "landing-platform-crates": "Crates at the landing platform",
+          "old-trail-markers": "Follow the old trail markers",
+          "drifting-capsule": "A capsule drifts into camp",
+          "lantern-in-the-ruins": "A lantern in the ruins",
+          "observation-deck-locker": "The observation deck locker",
+          "supplies-by-the-spring": "Supplies beside the spring",
+          "ravine-capsule": "Retrieve a capsule from the ravine",
+          "share-supplies": "Share supplies",
+          "scout-the-ridge": "Scout the ridge together",
+          "watchtower-trade": "Trade at the old watchtower",
+          "storm-shelter": "Find shelter from a storm",
+          "floodgate-opens": "The floodgate opens",
+          "shifting-arena-floor": "A sudden shift in the arena floor",
+          "cold-watch": "Keep watch through the cold",
+          "quiet-overlook": "Rest at the quiet overlook"
+        },
+        "items": {
+          "field-guide": "Field guide",
+          "trail-map": "Trail map",
+          "padded-vest": "Padded vest",
+          "reinforced-gloves": "Reinforced gloves",
+          "lucky-token": "Lucky token",
+          "scout-badge": "Scout badge",
+          "signal-lantern": "Signal lantern",
+          "arena-visor": "Arena visor",
+          "ration-pack": "Ration pack",
+          "medkit": "Medkit"
+        }
       }
     }
   }

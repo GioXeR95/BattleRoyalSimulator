@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MatchView } from "../components/HomePage/MatchView";
 import { PlayerCard } from "../components/HomePage/PlayerCard";
@@ -18,7 +18,6 @@ import "../styles/pages/homePage.scss";
 
 const phases = ["day", "night", "recap"] as const;
 const eventTypes = ["fight", "resource", "friendly", "environmental"] as const;
-const customWorldValue = "__custom__";
 const worldDirectory = `${import.meta.env.BASE_URL}game_engines/`;
 
 async function loadWorldJson(file: string, signal: AbortSignal): Promise<unknown> {
@@ -32,15 +31,12 @@ export default function HomePage() {
   const [worlds, setWorlds] = useState<{ file: string; config: WorldConfig }[]>([]);
   const [worldStatus, setWorldStatus] = useState<"loading" | "ready" | "partial" | "error">("loading");
   const [selectedWorld, setSelectedWorld] = useState("");
-  const [customWorld, setCustomWorld] = useState<{ config: WorldConfig; uploadId: number }>();
   const [ruleOverrides, setRuleOverrides] = useState<Partial<Record<string, WorldRules>>>({});
-  const [importFailed, setImportFailed] = useState(false);
   const [playerCount, setPlayerCount] = useState(String(DEFAULT_PLAYER_COUNT));
   const [rosterSize, setRosterSize] = useState(DEFAULT_PLAYER_COUNT);
   const [playerDetails, setPlayerDetails] = useState<Record<number, PlayerDetails>>({});
   const [match, setMatch] = useState<MatchResult>();
   const playButton = useRef<HTMLButtonElement>(null);
-  const latestImport = useRef(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -75,35 +71,15 @@ export default function HomePage() {
     if (isPlayerCount(count)) setRosterSize((size) => Math.max(size, count));
   }
 
-  function selectWorld(file: string, config?: WorldConfig) {
+  function selectWorld(file: string) {
     setSelectedWorld(file);
+    const config = worlds.find((preset) => preset.file === file)?.config;
     if (config) updatePlayerCount(String(config.rulesSet.defaultPlayerCount));
-  }
-
-  async function importWorld(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = "";
-    if (!file) return;
-
-    const request = ++latestImport.current;
-    setImportFailed(false);
-
-    try {
-      const config = parseWorldConfig(JSON.parse(await file.text()), file.name);
-      if (request !== latestImport.current) return;
-      setCustomWorld({ config, uploadId: request });
-      setRuleOverrides((overrides) => ({ ...overrides, [customWorldValue]: undefined }));
-      selectWorld(customWorldValue, config);
-    } catch {
-      if (request === latestImport.current) setImportFailed(true);
-    }
   }
 
   const count = Number(playerCount);
   const validCount = isPlayerCount(count);
-  const world = selectedWorld === customWorldValue
-    ? customWorld?.config
-    : worlds.find(({ file }) => file === selectedWorld)?.config;
+  const world = worlds.find(({ file }) => file === selectedWorld)?.config;
   const activeRules = ruleOverrides[selectedWorld] ?? world?.rulesSet;
   const roster = validCount ? Array.from({ length: count }, (_, index) => ({
     name: playerDetails[index]?.name?.trim() || t("pages.home.playerLabel", { number: index + 1 }),
@@ -167,15 +143,7 @@ export default function HomePage() {
             {t("pages.home.worldLabel")}
             <select
               value={selectedWorld}
-              onChange={(event) => {
-                latestImport.current++;
-                setImportFailed(false);
-                const file = event.currentTarget.value;
-                const config = file === customWorldValue
-                  ? customWorld?.config
-                  : worlds.find((preset) => preset.file === file)?.config;
-                selectWorld(file, config);
-              }}
+              onChange={(event) => selectWorld(event.currentTarget.value)}
             >
               <option value="">{t("pages.home.worldPlaceholder")}</option>
               {worlds.map(({ file, config }) => (
@@ -183,23 +151,17 @@ export default function HomePage() {
                   {config.name}
                 </option>
               ))}
-              {customWorld && <option value={customWorldValue}>{customWorld.config.name}</option>}
             </select>
-          </label>
-          <label>
-            {t("pages.home.importLabel")}
-            <input type="file" accept=".json,application/json" onChange={importWorld} />
           </label>
         </div>
         {worldStatus !== "ready" && <p role="status">{t(`pages.home.worldStatus.${worldStatus}`)}</p>}
-        {importFailed && <p className="home-setup__error" role="alert">{t("pages.home.importError")}</p>}
 
         {world && activeRules && (
           <div className="home-world">
             <h3>{t("pages.home.worldSummary.title", { name: world.name })}</h3>
             <p>{t("pages.home.worldSummary.catalog", { events: world.events.length, items: world.items.length })}</p>
             <WorldRulesEditor
-              key={selectedWorld === customWorldValue ? customWorld?.uploadId : selectedWorld}
+              key={selectedWorld}
               rules={activeRules}
               onChange={(rules) =>
                 setRuleOverrides((overrides) => ({ ...overrides, [selectedWorld]: rules }))

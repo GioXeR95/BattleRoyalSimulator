@@ -2,7 +2,7 @@
 This project will allow people to create their own battle royal games.
 
 # The idea
-The web app runs battle royale simulations using built-in worlds or imported world rules.
+The web app runs battle royale simulations using built-in worlds.
 
 Each day has three parts:
 - Morning
@@ -43,9 +43,11 @@ Type should be defined as:
 
 ## World presets
 
-[Angry Games](public/game_engines/angry_games.json) is an arena survival preset with day and night events, findable items, and a `rulesSet`. Other worlds can use the same structure with their own event and item catalogs. The homepage loads presets listed in [the world manifest](public/game_engines/manifest.json) and accepts custom JSON files. Edit the selected world's rules in setup or reset them to the values from its JSON file. Edits are kept per world while the setup is open. **Play** runs the match with the current roster and rules.
+[Angry Games](public/game_engines/angry_games.json) is an arena survival preset with day and night events, findable items, and a `rulesSet`. Arena Setup offers the presets listed in [the world manifest](public/game_engines/manifest.json). Edit the selected world's rules in setup or reset them to the values from its JSON file. Edits are kept per world while the setup is open. **Play** runs the match with the current roster and rules.
 
 Each surviving player gets one encounter per played phase. The arena uses a quiet encounter if no configured event fits, and assigns a tiebreaker if three consecutive days pass without an elimination. The final two duel at the next phase. The duel normally produces one winner, with a 0.25% chance each of a shared victory or an ending with no winner. The final day recaps the phases that were played.
+
+Each preset's `id` selects its match translations under `pages.match.<id>`. Angry Games uses `pages.match.angry_game` in the English and Italian locale files. Put event and item labels under that preset's `events` and `items` keys by ID. The day, recap, and navigation labels live directly under `pages.match`.
 
 ### Shared `rulesSet` options
 

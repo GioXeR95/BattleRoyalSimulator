@@ -72,6 +72,24 @@ test("the preset loads and all participants are assigned across a full match", (
   assert.deepEqual(winners.slice().sort(), [...alive].sort());
 });
 
+test("the manifest preset has engine-specific narration and complete catalog translations", () => {
+  const world = parseWorldConfig(JSON.parse(readFileSync("public/game_engines/angry_games.json", "utf8")), "");
+  const match = runMatch(world, roster("A", "B", "C", "D"), () => 0.05);
+  assert.equal(match.worldId, "angry_game");
+  assert.ok(match.days.flatMap(({ morning, night }) => [...morning, ...night])
+    .some(({ event }) => event?.id === "contested-supply-cache"));
+
+  for (const language of ["en", "it"]) {
+    const shared = JSON.parse(readFileSync(`src/locales/${language}/${language}_translation.json`, "utf8")).pages.match;
+    const engine = shared[match.worldId];
+    assert.ok(shared.day && shared.recap);
+    assert.equal(shared.ending, undefined);
+    assert.ok(engine.challengeSuccess && engine.message.found && engine.ending.winner);
+    assert.deepEqual(Object.keys(engine.events).sort(), world.events.map(({ id }) => id).sort());
+    assert.deepEqual(Object.keys(engine.items).sort(), world.items.map(({ id }) => id).sort());
+  }
+});
+
 test("invalid event effects and out-of-budget entrants are rejected", () => {
   assert.throws(() => parseWorldConfig({ events: [{
     name: "Bad event", type: "fight", players: 2,

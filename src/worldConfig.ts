@@ -40,6 +40,13 @@ function readName(value: unknown, field: string) {
   return value.trim();
 }
 
+function readTranslationId(value: unknown, field: string) {
+  if (typeof value !== "string" || !/^[a-z0-9]+(?:[_-][a-z0-9]+)*$/.test(value)) {
+    throw new Error(`Invalid ${field}`);
+  }
+  return value;
+}
+
 function readItems(items: unknown, types: unknown) {
   const itemTypes = readCatalog(types).map(({ type, stat }) => {
     if (stat !== null && !isStat(stat)) throw new Error("Invalid item type stat");
@@ -84,7 +91,7 @@ function readEffects(raw: unknown, players: number, itemIds: ReadonlySet<string>
 }
 
 function readEvents(raw: unknown, itemIds: ReadonlySet<string>) {
-  return readCatalog(raw).map(({ name, type, phase, players, stat, requires = [], outcomes = {} }) => {
+  return readCatalog(raw).map(({ id, name, type, phase, players, stat, requires = [], outcomes = {} }) => {
     if (!isPositiveInteger(players) || players > MAX_PLAYER_COUNT) throw new Error("Invalid event size");
     if (!eventTypes.some((eventType) => eventType === type)) throw new Error("Invalid event type");
     if (phase !== undefined && phase !== "day" && phase !== "night") throw new Error("Invalid event phase");
@@ -92,6 +99,7 @@ function readEvents(raw: unknown, itemIds: ReadonlySet<string>) {
     if (!Array.isArray(requires) || !requires.every(isRuleToggle)) throw new Error("Invalid event rule requirements");
     if (!isRecord(outcomes)) throw new Error("Invalid event outcomes");
     return {
+      id: id === undefined ? undefined : readTranslationId(id, "event ID"),
       name: readName(name, "event name"),
       type,
       phase,
@@ -139,7 +147,7 @@ export function canTradeItems({ cooperation, inventory }: { cooperation: boolean
 export function parseWorldConfig(value: unknown, fallbackName: string) {
   if (!isRecord(value)) throw new Error("World configuration must be an object");
 
-  const { name, events, items, itemTypes, rulesSet = {} } = value;
+  const { id, name, events, items, itemTypes, rulesSet = {} } = value;
   if (name !== undefined && (typeof name !== "string" || !name.trim())) {
     throw new Error("World name must be a non-empty string");
   }
@@ -152,6 +160,7 @@ export function parseWorldConfig(value: unknown, fallbackName: string) {
   const catalog = readItems(items, itemTypes);
 
   return {
+    id: id === undefined ? fallbackName : readTranslationId(id, "world ID"),
     name: name?.trim() ?? fallbackName,
     events: readEvents(events, new Set(catalog.items.map(({ id }) => id))),
     ...catalog,
