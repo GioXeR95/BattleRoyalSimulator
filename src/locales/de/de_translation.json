@@ -1,0 +1,86 @@
+{
+  "language": "Deutsch",
+  "appName": "Battle Royal Simulator",
+  "components": {
+    "header": {
+      "home": "Startseite von Battle Royal Simulator",
+      "language": "Sprache",
+      "themeLight": "Heller Modus",
+      "themeDark": "Dunkler Modus"
+    },
+    "homePage": {
+      "playerCard": {
+        "genderOptions": {
+          "label": "Geschlecht",
+          "male": "Männlich",
+          "female": "Weiblich",
+          "other": "Divers"
+        },
+        "urlPhotoLabel": "Bild-URL",
+        "nameLabel": "Name",
+        "body": "Körper",
+        "mind": "Verstand",
+        "luck": "Glück",
+        "imageError": "Das Bild konnte nicht geladen werden."
+      }
+    }
+  },
+  "pages": {
+    "about": "Über uns",
+    "home": {
+      "title": "Jede Arena hat ihre eigenen Regeln.",
+      "intro": "Erstelle dein eigenes Battle Royale. Wähle eine Welt oder bring deine eigenen Regeln mit und stelle ein Teilnehmerfeld mit unterschiedlichen Stärken zusammen.",
+      "setupLink": "Arena einrichten",
+      "cycleTitle": "Ein Tag in der Arena",
+      "phases": {
+        "day": {
+          "title": "Tag",
+          "description": "Spieler stellen sich Herausforderungen und sammeln Ressourcen."
+        },
+        "night": {
+          "title": "Nacht",
+          "description": "In der Arena beginnt die nächste Runde von Ereignissen."
+        },
+        "recap": {
+          "title": "Rückblick",
+          "description": "Schau dir an, wie sich Status, Inventar und Beziehungen der Spieler verändert haben."
+        }
+      },
+      "rulesTitle": "Was in deiner Welt passieren kann",
+      "rulesDescription": "Die Weltregeln legen fest, wie viele Spieler an einem Ereignis teilnehmen und ob Körper, Verstand oder Glück gefragt sind. Gegenstände können diese Werte verbessern.",
+      "events": {
+        "fight": {
+          "title": "Kampf",
+          "description": "Spieler treten gegeneinander an."
+        },
+        "resource": {
+          "title": "Ressourcen sammeln",
+          "description": "Spieler suchen nach nützlichen Gegenständen."
+        },
+        "friendly": {
+          "title": "Freundliche Begegnung",
+          "description": "Spieler begegnen oder helfen einander."
+        },
+        "environmental": {
+          "title": "Umweltereignis",
+          "description": "Die Umgebung stellt die Spieler vor eine Herausforderung."
+        }
+      },
+      "setupTitle": "Arena einrichten",
+      "setupDescription": "Wähle eine Welt und passe dein Teilnehmerfeld an. Die Simulation ist geplant.",
+      "worldLabel": "Weltvorlage",
+      "worldPlaceholder": "Welt auswählen",
+      "sampleWorld": "Angry Games",
+      "importLabel": "Eigene Regeln importieren (JSON)",
+      "worldStatus": {
+        "loading": "Weltvorlagen werden geladen…",
+        "error": "Weltvorlagen sind derzeit nicht verfügbar. Du kannst weiterhin eigene Regeln importieren."
+      },
+      "importError": "Wähle eine lesbare JSON-Datei, die ein Objekt enthält.",
+      "rosterTitle": "Teilnehmerfeld",
+      "playerCountLabel": "Spieleranzahl",
+      "playerCountError": "Gib eine ganze Zahl zwischen 2 und 50 ein.",
+      "playerLabel": "Spieler {{number}}"
+    }
+  }
+}

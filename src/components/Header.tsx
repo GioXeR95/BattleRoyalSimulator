@@ -1,33 +1,38 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { DEFAULT_LANGUAGE } from "../constants";
+import { languageOptions } from "../config/i18n";
 
 interface HeaderProps {
   theme: "light" | "dark";
   onToggleTheme: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
-  const navigate = useNavigate();
-  const { t } = useTranslation();
+export function Header({ theme, onToggleTheme }: HeaderProps) {
+  const { t, i18n } = useTranslation();
 
   return (
-    <header className="flex items-center justify-between px-4 py-3 shadow-md">
-      <button
-        onClick={() => navigate("/")}
-        className="text-sm font-medium hover:bg-gray-800 px-3 py-2 rounded transition"
-      >
-        ← {t("components.header.home")}
-      </button>
-      <h1 className="text-xl font-bold">{t("appName")}</h1>
-      <button
-        onClick={onToggleTheme}
-        className="text-sm font-medium px-3 py-2 rounded border"
-      >
-        {theme === "dark"
-          ? t("components.header.themeLight")
-          : t("components.header.themeDark")}
-      </button>
+    <header className="site-header">
+      <div className="site-header__inner">
+        <Link to="/" className="site-header__brand" aria-label={t("components.header.home")}>
+          <span className="site-header__mark" aria-hidden="true" />
+          {t("appName")}
+        </Link>
+        <div className="site-header__controls">
+          <select
+            value={i18n.resolvedLanguage ?? DEFAULT_LANGUAGE}
+            aria-label={t("components.header.language")}
+            onChange={(event) => void i18n.changeLanguage(event.target.value)}
+          >
+            {languageOptions.map(({ value, label }) => (
+              <option key={value} value={value} lang={value}>{label}</option>
+            ))}
+          </select>
+          <button type="button" onClick={onToggleTheme}>
+            {t(theme === "dark" ? "components.header.themeLight" : "components.header.themeDark")}
+          </button>
+        </div>
+      </div>
     </header>
   );
-};
+}

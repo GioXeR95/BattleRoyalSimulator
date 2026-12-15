@@ -1,37 +1,209 @@
 .home-page {
-	padding: 2rem;
+  width: min(74rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) 4rem;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+
+  h2 {
+    color: var(--text-h);
+    font-size: clamp(1.5rem, 3vw, 2.15rem);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.75rem;
+  }
 }
 
-.home-page__engine-select {
-	padding: 0.5rem;
-	margin-right: 1rem;
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  border-radius: 1.15rem;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  color: #d6e5d9;
+  background:
+    repeating-linear-gradient(128deg, transparent 0 22px, #b0f3ae0d 22px 23px),
+    radial-gradient(ellipse at 90% 15%, #28583c, transparent 63%),
+    #142a21;
 }
 
-.home-page__upload {
-	margin-top: 1rem;
+.home-hero h1 {
+  margin-bottom: 1.25rem;
+  color: #f3faed;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.06em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
-.home-page__file-input {
-	margin-left: 0.5rem;
+.home-hero__content p {
+  max-width: 35ch;
+  font-size: clamp(1rem, 1.7vw, 1.15rem);
 }
 
-.home-page__start-button {
-	margin-top: 1rem;
-	padding: 0.5rem 1rem;
+.home-button {
+  display: inline-block;
+  margin-top: 1.75rem;
+  border-radius: 0.45rem;
+  padding: 0.75rem 1.15rem;
+  color: #16231e;
+  background: var(--accent);
+  font-weight: 750;
+
+  &:hover {
+    background: #d7ffa7;
+  }
 }
 
-.home-page__players-section {
-	margin-top: 2rem;
+.home-cycle {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid #739382;
+  border-radius: 0.8rem;
+  background: #142a21e8;
+
+  h2 {
+    margin-bottom: 1.2rem;
+    color: #f3faed;
+    font-size: 1.35rem;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1.35rem 1fr;
+    align-items: start;
+    gap: 0.85rem;
+    padding-block: 0.75rem;
+
+    & + li {
+      border-top: 1px solid #4a6658;
+    }
+  }
+
+  h3 {
+    color: #f3faed;
+    font-weight: 750;
+  }
 }
 
-.home-page__player-count-input {
-	margin-left: 0.5rem;
-	padding: 0.5rem;
+.home-cycle__marker {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.28rem;
+  border: 2px solid currentColor;
+
+  &--day {
+    border-radius: 50%;
+    color: #f2c878;
+  }
+
+  &--night {
+    border-radius: 50% 0 50% 50%;
+    color: #b6baff;
+  }
+
+  &--recap {
+    color: var(--accent);
+  }
 }
 
-.home-page__players-grid {
-	margin-top: 1rem;
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-	gap: 1rem;
+.home-rules {
+  > p {
+    max-width: 68ch;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  dl > div {
+    padding: 0.9rem 0.25rem 0;
+    border-top: 2px solid var(--border);
+  }
+
+  dt {
+    color: var(--text-h);
+    font-weight: 750;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.home-setup {
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.home-setup__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.home-setup label {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+  color: var(--text-h);
+  font-weight: 650;
+}
+
+.home-setup input,
+.home-setup select {
+  width: 100%;
+  font-weight: 400;
+}
+
+.home-setup input::file-selector-button {
+  margin-inline-end: 0.55rem;
+  color: var(--text-h);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.home-setup__error,
+#player-count-error {
+  color: var(--error);
+}
+
+.home-roster {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.home-roster__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+
+  h3 {
+    color: var(--text-h);
+    font-size: 1.3rem;
+    font-weight: 750;
+  }
+}
+
+.home-roster__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 50rem) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,0 +1,86 @@
+{
+  "language": "Italiano",
+  "appName": "Battle Royal Simulator",
+  "components": {
+    "header": {
+      "home": "Pagina iniziale di Battle Royal Simulator",
+      "language": "Lingua",
+      "themeLight": "Tema chiaro",
+      "themeDark": "Tema scuro"
+    },
+    "homePage": {
+      "playerCard": {
+        "genderOptions": {
+          "label": "Genere",
+          "male": "Maschile",
+          "female": "Femminile",
+          "other": "Altro"
+        },
+        "urlPhotoLabel": "URL della foto",
+        "nameLabel": "Nome",
+        "body": "Corpo",
+        "mind": "Mente",
+        "luck": "Fortuna",
+        "imageError": "Impossibile caricare l’immagine."
+      }
+    }
+  },
+  "pages": {
+    "about": "Informazioni",
+    "home": {
+      "title": "Ogni arena ha le sue regole.",
+      "intro": "Crea la tua battle royale. Scegli un mondo o importa le tue regole, poi crea un gruppo di giocatori con abilità diverse.",
+      "setupLink": "Configura la tua arena",
+      "cycleTitle": "Una giornata nell’arena",
+      "phases": {
+        "day": {
+          "title": "Giorno",
+          "description": "I giocatori affrontano sfide e raccolgono risorse."
+        },
+        "night": {
+          "title": "Notte",
+          "description": "Nell’arena inizia una nuova serie di eventi."
+        },
+        "recap": {
+          "title": "Riepilogo",
+          "description": "Controlla come sono cambiati lo stato, l’inventario e le relazioni dei giocatori."
+        }
+      },
+      "rulesTitle": "Cosa può succedere nel tuo mondo",
+      "rulesDescription": "Le regole del mondo stabiliscono quanti giocatori partecipano a ciascun evento e se vengono messi alla prova Corpo, Mente o Fortuna. Gli oggetti possono migliorare queste caratteristiche.",
+      "events": {
+        "fight": {
+          "title": "Combattimento",
+          "description": "I giocatori si affrontano."
+        },
+        "resource": {
+          "title": "Raccolta di risorse",
+          "description": "I giocatori cercano oggetti utili."
+        },
+        "friendly": {
+          "title": "Incontro amichevole",
+          "description": "I giocatori si incontrano o si aiutano a vicenda."
+        },
+        "environmental": {
+          "title": "Evento ambientale",
+          "description": "L’ambiente stesso mette alla prova i giocatori."
+        }
+      },
+      "setupTitle": "Configurazione dell’arena",
+      "setupDescription": "Scegli un mondo e personalizza il tuo gruppo di giocatori. La simulazione è prevista per una versione futura.",
+      "worldLabel": "Mondo predefinito",
+      "worldPlaceholder": "Scegli un mondo",
+      "sampleWorld": "Angry Games",
+      "importLabel": "Importa regole personalizzate (JSON)",
+      "worldStatus": {
+        "loading": "Caricamento dei mondi predefiniti…",
+        "error": "I mondi predefiniti non sono disponibili. Puoi comunque importare regole personalizzate."
+      },
+      "importError": "Scegli un file JSON leggibile che contenga un oggetto.",
+      "rosterTitle": "Elenco dei giocatori",
+      "playerCountLabel": "Numero di giocatori",
+      "playerCountError": "Inserisci un numero intero da 2 a 50.",
+      "playerLabel": "Giocatore {{number}}"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Angry Games",
+  "events": [
+    {
+      "name": "A contested supply cache",
+      "type": "fight",
+      "players": 2,
+      "stat": "body"
+    },
+    {
+      "name": "Search an abandoned campsite",
+      "type": "resource",
+      "players": 1,
+      "stat": "luck"
+    },
+    {
+      "name": "Share supplies",
+      "type": "friendly",
+      "players": 2
+    },
+    {
+      "name": "Find shelter from a storm",
+      "type": "environmental",
+      "players": 1,
+      "stat": "mind"
+    }
+  ],
+  "items": [
+    {
+      "name": "Field guide",
+      "type": "guide",
+      "increment": 1
+    }
+  ],
+  "itemTypes": [
+    {
+      "type": "guide",
+      "stat": "mind"
+    }
+  ]
+}

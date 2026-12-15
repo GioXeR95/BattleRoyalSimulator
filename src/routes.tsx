@@ -1,4 +1,5 @@
 import { type RouteObject } from "react-router";
+import AboutPage from "./pages/AboutPage";
 import HomePage from "./pages/HomePage";
 
 const routes: RouteObject[] = [
@@ -8,7 +9,7 @@ const routes: RouteObject[] = [
   },
   {
     path: "/about",
-    element: <div>"About Us"</div>,
+    element: <AboutPage />,
   },
 ];
 
