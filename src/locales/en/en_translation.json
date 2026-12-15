@@ -21,7 +21,9 @@
         "body": "Body",
         "mind": "Mind",
         "luck": "Luck",
-        "imageError": "This image could not be loaded."
+        "imageError": "This image could not be loaded.",
+        "skillBudget": "Skill points remaining: {{remaining}} of {{limit}}",
+        "skillBudgetExceeded": "Reduce the allocation by {{points}} to meet this world's limit."
       }
     }
   },
@@ -70,15 +72,33 @@
       "setupDescription": "Choose a world and customize your roster. The simulation is planned.",
       "worldLabel": "World preset",
       "worldPlaceholder": "Choose a world",
-      "sampleWorld": "Angry Games",
       "importLabel": "Import custom rules (JSON)",
       "worldStatus": {
         "loading": "Loading world presets…",
+        "partial": "Some world presets could not be loaded.",
         "error": "World presets are unavailable. You can still import custom rules."
       },
-      "importError": "Choose a readable JSON file containing an object.",
+      "importError": "Choose a valid world JSON file.",
+      "worldSummary": {
+        "title": "{{name}} rules",
+        "catalog": "Events: {{events}} · Items: {{items}}",
+        "cooperation": "Cooperation",
+        "inventory": "Inventory",
+        "health": "Starting HP",
+        "healing": "Healing",
+        "itemTrading": "Item trading",
+        "inventoryLimit": "Inventory limit",
+        "skillPointLimit": "Skill-point limit",
+        "unlimited": "Unlimited",
+        "editableRules": "Edit rules",
+        "setupOnly": "Changes apply to this setup. Leave optional limits blank for no limit.",
+        "tradingRequires": "Trading requires cooperation and inventory.",
+        "invalidNumber": "Enter a whole number greater than zero.",
+        "resetRules": "Reset rules"
+      },
       "rosterTitle": "Player roster",
       "playerCountLabel": "Players",
+      "autofillPlayers": "Autofill players",
       "playerCountError": "Enter a whole number from 2 to 50.",
       "playerLabel": "Player {{number}}"
     }

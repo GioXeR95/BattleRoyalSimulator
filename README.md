@@ -43,6 +43,39 @@ Type should be defined as:
 - Type
 - Stat
 
+## World presets
+
+[Angry Games](public/game_engines/angry_games.json) is an arena survival preset with day and night events, findable items, and a `rulesSet`. Other worlds can use the same structure with their own event and item catalogs. The homepage loads presets listed in [the world manifest](public/game_engines/manifest.json) and accepts custom JSON files. Edit the selected world's rules in setup or reset them to the values from its JSON file. Edits are kept per world while the setup is open. The roster uses the current skill-point cap. Match rules will take effect when the simulator runs.
+
+### Shared `rulesSet` options
+
+| Option | Type and default | Behavior |
+| --- | --- | --- |
+| `cooperation` | Boolean, `false` | Allows cooperative events to resolve with a shared outcome for their participants. Independent encounters can still involve multiple players. |
+| `inventory` | Boolean, `false` | Allows players to retain equipment and gain its stat bonuses across events. Items with immediate effects can still be found. |
+| `health` | Positive integer, `1` | Sets each player's starting and maximum HP. At `1` HP, any positive damage eliminates the player. A player at zero HP is eliminated. |
+| `healing` | Boolean, `false` | Allows healing effects on surviving players, up to their maximum HP. |
+| `itemTrading` | Boolean, `false` | Enables equipment exchanges between players. Requires both `cooperation` and `inventory` to be enabled. |
+| `inventoryLimit` | Positive integer or `null`, default `null` | Limits the number of equipment types a player can hold. `null` means no limit. Applies only when inventory is enabled. |
+| `skillPointLimit` | Positive integer or `null`, default `null` | Caps the sum of each player's starting Body, Mind, and Luck values. Players may spend fewer points. Equipment bonuses apply separately. `null` means no cap. |
+| `defaultPlayerCount` | Integer from 2 to 50, default `10` | Sets the initial roster size when a world is selected. Players can change the count in Arena Setup. |
+
+Omitted options use their defaults. Angry Games starts with 24 player slots. It enables all four toggles, starts each player at 6 HP, limits inventory to three equipment types, and caps starting skill points at 12 per player. Use **Autofill players** to generate missing names and genders and allocate untouched stats within the current skill-point cap.
+
+### Events and outcomes
+
+- Each event defines its `name`, `type` (`fight`, `resource`, `friendly`, or `environmental`), `phase` (`day` or `night`), and the number of surviving `players` it needs. The recap reports the resolved events.
+- If an event has a `stat` (`body`, `mind`, or `luck`), the first participant takes that challenge and the chosen outcome can affect any participant. Events without a challenge use the `success` outcome directly. An empty outcome resolves without effects.
+- An optional `requires` array lists rule toggles that must all be enabled for the event to be eligible. Mark a cooperative event with `cooperation`. A trading event requires `itemTrading`, which is only effective when both cooperation and inventory are enabled.
+- `damage` and `heal` effects specify a positive HP `amount`. `findItem` names an item by its `item` ID. Each of these effects targets a one-based participant number or `"all"`. Effects are applied in array order. Healing cannot revive an eliminated player.
+- A `tradeItems` effect exchanges one retained item per participant in a two-player event. The exchange only happens if both players have an item to offer and both can receive the incoming item under the inventory rules.
+
+### Items and inventory
+
+Items have a unique `id`, a display `name`, a `type` declared in `itemTypes`, a stat `increment`, and a `description`. Each item type names the stat its equipment improves, or uses `null` for consumables.
+
+Players keep the highest-increment item of each equipment type. At the inventory limit, a stronger item can replace one of the same type, while equipment of a new type is left behind. A consumable with `restores` applies that many HP when found and uses no inventory slot. Its effect requires `healing`.
+
 
 # Framework
 

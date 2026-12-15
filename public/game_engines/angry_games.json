@@ -1,41 +1,392 @@
 {
   "name": "Angry Games",
+  "rulesSet": {
+    "cooperation": true,
+    "inventory": true,
+    "health": 6,
+    "healing": true,
+    "itemTrading": true,
+    "inventoryLimit": 3,
+    "skillPointLimit": 12,
+    "defaultPlayerCount": 24
+  },
   "events": [
     {
       "name": "A contested supply cache",
       "type": "fight",
+      "phase": "day",
       "players": 2,
-      "stat": "body"
+      "stat": "body",
+      "outcomes": {
+        "success": [
+          {"type": "damage", "target": 2, "amount": 2},
+          {"type": "findItem", "target": 1, "item": "padded-vest"}
+        ],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 2}
+        ]
+      }
+    },
+    {
+      "name": "Duel on the causeway",
+      "type": "fight",
+      "phase": "day",
+      "players": 2,
+      "stat": "mind",
+      "outcomes": {
+        "success": [
+          {"type": "damage", "target": 2, "amount": 2}
+        ],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 2}
+        ]
+      }
+    },
+    {
+      "name": "A silhouette at the ridge",
+      "type": "fight",
+      "phase": "night",
+      "players": 2,
+      "stat": "luck",
+      "outcomes": {
+        "success": [
+          {"type": "damage", "target": 2, "amount": 1}
+        ],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 1}
+        ]
+      }
+    },
+    {
+      "name": "The final clearing",
+      "type": "fight",
+      "phase": "day",
+      "players": 2,
+      "stat": "body",
+      "outcomes": {
+        "success": [
+          {"type": "damage", "target": 2, "amount": 3}
+        ],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 3}
+        ]
+      }
     },
     {
       "name": "Search an abandoned campsite",
       "type": "resource",
+      "phase": "day",
       "players": 1,
-      "stat": "luck"
+      "stat": "luck",
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "field-guide"}
+        ],
+        "failure": []
+      }
+    },
+    {
+      "name": "Crates at the landing platform",
+      "type": "resource",
+      "phase": "day",
+      "players": 1,
+      "stat": "body",
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "reinforced-gloves"}
+        ],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 1}
+        ]
+      }
+    },
+    {
+      "name": "Follow the old trail markers",
+      "type": "resource",
+      "phase": "day",
+      "players": 1,
+      "stat": "mind",
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "trail-map"}
+        ],
+        "failure": []
+      }
+    },
+    {
+      "name": "A capsule drifts into camp",
+      "type": "resource",
+      "phase": "night",
+      "players": 1,
+      "stat": "luck",
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "lucky-token"}
+        ],
+        "failure": []
+      }
+    },
+    {
+      "name": "A lantern in the ruins",
+      "type": "resource",
+      "phase": "night",
+      "players": 1,
+      "stat": "mind",
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "signal-lantern"}
+        ],
+        "failure": []
+      }
+    },
+    {
+      "name": "The observation deck locker",
+      "type": "resource",
+      "phase": "day",
+      "players": 1,
+      "stat": "mind",
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "arena-visor"}
+        ],
+        "failure": []
+      }
+    },
+    {
+      "name": "Supplies beside the spring",
+      "type": "resource",
+      "phase": "day",
+      "players": 1,
+      "stat": "luck",
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "ration-pack"}
+        ],
+        "failure": []
+      }
+    },
+    {
+      "name": "Retrieve a capsule from the ravine",
+      "type": "resource",
+      "phase": "day",
+      "players": 1,
+      "stat": "body",
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "medkit"}
+        ],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 1}
+        ]
+      }
     },
     {
       "name": "Share supplies",
       "type": "friendly",
-      "players": 2
+      "phase": "day",
+      "players": 2,
+      "requires": [
+        "cooperation",
+        "healing"
+      ],
+      "outcomes": {
+        "success": [
+          {"type": "heal", "target": "all", "amount": 1}
+        ]
+      }
+    },
+    {
+      "name": "Scout the ridge together",
+      "type": "friendly",
+      "phase": "day",
+      "players": 2,
+      "stat": "mind",
+      "requires": [
+        "cooperation"
+      ],
+      "outcomes": {
+        "success": [
+          {"type": "findItem", "target": 1, "item": "scout-badge"},
+          {"type": "findItem", "target": 2, "item": "scout-badge"}
+        ],
+        "failure": []
+      }
+    },
+    {
+      "name": "Trade at the old watchtower",
+      "type": "friendly",
+      "phase": "night",
+      "players": 2,
+      "requires": [
+        "itemTrading"
+      ],
+      "outcomes": {
+        "success": [
+          {"type": "tradeItems"}
+        ]
+      }
     },
     {
       "name": "Find shelter from a storm",
       "type": "environmental",
+      "phase": "night",
       "players": 1,
-      "stat": "mind"
+      "stat": "mind",
+      "outcomes": {
+        "success": [],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 2}
+        ]
+      }
+    },
+    {
+      "name": "The floodgate opens",
+      "type": "environmental",
+      "phase": "day",
+      "players": 1,
+      "stat": "body",
+      "outcomes": {
+        "success": [],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 2}
+        ]
+      }
+    },
+    {
+      "name": "A sudden shift in the arena floor",
+      "type": "environmental",
+      "phase": "day",
+      "players": 1,
+      "stat": "luck",
+      "outcomes": {
+        "success": [],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 2}
+        ]
+      }
+    },
+    {
+      "name": "Keep watch through the cold",
+      "type": "environmental",
+      "phase": "night",
+      "players": 1,
+      "stat": "body",
+      "outcomes": {
+        "success": [],
+        "failure": [
+          {"type": "damage", "target": 1, "amount": 1}
+        ]
+      }
+    },
+    {
+      "name": "Rest at the quiet overlook",
+      "type": "environmental",
+      "phase": "day",
+      "players": 1,
+      "requires": [
+        "healing"
+      ],
+      "outcomes": {
+        "success": [
+          {"type": "heal", "target": 1, "amount": 1}
+        ]
+      }
     }
   ],
   "items": [
     {
+      "id": "field-guide",
       "name": "Field guide",
       "type": "guide",
-      "increment": 1
+      "increment": 1,
+      "description": "Notes on landmarks and arena signals."
+    },
+    {
+      "id": "trail-map",
+      "name": "Trail map",
+      "type": "guide",
+      "increment": 2,
+      "description": "A marked survey map of the arena."
+    },
+    {
+      "id": "padded-vest",
+      "name": "Padded vest",
+      "type": "gear",
+      "increment": 1,
+      "description": "Light protective gear from a supply cache."
+    },
+    {
+      "id": "reinforced-gloves",
+      "name": "Reinforced gloves",
+      "type": "gear",
+      "increment": 2,
+      "description": "A pair of gloves issued to arena crews."
+    },
+    {
+      "id": "lucky-token",
+      "name": "Lucky token",
+      "type": "charm",
+      "increment": 1,
+      "description": "A keepsake tucked inside a supply capsule."
+    },
+    {
+      "id": "scout-badge",
+      "name": "Scout badge",
+      "type": "charm",
+      "increment": 2,
+      "description": "A small badge found by players scouting together."
+    },
+    {
+      "id": "signal-lantern",
+      "name": "Signal lantern",
+      "type": "tool",
+      "increment": 1,
+      "description": "A portable light from the arena ruins."
+    },
+    {
+      "id": "arena-visor",
+      "name": "Arena visor",
+      "type": "tool",
+      "increment": 2,
+      "description": "A visor that highlights arena markers."
+    },
+    {
+      "id": "ration-pack",
+      "name": "Ration pack",
+      "type": "consumable",
+      "increment": 0,
+      "description": "A sealed meal that restores 1 HP.",
+      "restores": 1
+    },
+    {
+      "id": "medkit",
+      "name": "Medkit",
+      "type": "consumable",
+      "increment": 0,
+      "description": "An arena supply kit that restores 3 HP.",
+      "restores": 3
     }
   ],
   "itemTypes": [
     {
       "type": "guide",
       "stat": "mind"
+    },
+    {
+      "type": "gear",
+      "stat": "body"
+    },
+    {
+      "type": "charm",
+      "stat": "luck"
+    },
+    {
+      "type": "tool",
+      "stat": "mind"
+    },
+    {
+      "type": "consumable",
+      "stat": null
     }
   ]
 }

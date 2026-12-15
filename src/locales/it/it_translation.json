@@ -21,7 +21,9 @@
         "body": "Corpo",
         "mind": "Mente",
         "luck": "Fortuna",
-        "imageError": "Impossibile caricare l’immagine."
+        "imageError": "Impossibile caricare l’immagine.",
+        "skillBudget": "Punti abilità rimanenti: {{remaining}} su {{limit}}",
+        "skillBudgetExceeded": "Riduci l’assegnazione di {{points}} punti per rispettare il limite di questo mondo."
       }
     }
   },
@@ -70,15 +72,33 @@
       "setupDescription": "Scegli un mondo e personalizza il tuo gruppo di giocatori. La simulazione è prevista per una versione futura.",
       "worldLabel": "Mondo predefinito",
       "worldPlaceholder": "Scegli un mondo",
-      "sampleWorld": "Angry Games",
       "importLabel": "Importa regole personalizzate (JSON)",
       "worldStatus": {
         "loading": "Caricamento dei mondi predefiniti…",
+        "partial": "Non è stato possibile caricare alcuni mondi predefiniti.",
         "error": "I mondi predefiniti non sono disponibili. Puoi comunque importare regole personalizzate."
       },
-      "importError": "Scegli un file JSON leggibile che contenga un oggetto.",
+      "importError": "Scegli un file JSON valido per il mondo.",
+      "worldSummary": {
+        "title": "Regole di {{name}}",
+        "catalog": "Eventi: {{events}} · Oggetti: {{items}}",
+        "cooperation": "Cooperazione",
+        "inventory": "Inventario",
+        "health": "PV iniziali",
+        "healing": "Cura",
+        "itemTrading": "Scambio di oggetti",
+        "inventoryLimit": "Limite dell’inventario",
+        "skillPointLimit": "Limite dei punti abilità",
+        "unlimited": "Illimitato",
+        "editableRules": "Modifica regole",
+        "setupOnly": "Le modifiche valgono per questa configurazione. Lascia vuoti i limiti facoltativi per non applicarli.",
+        "tradingRequires": "Lo scambio richiede cooperazione e inventario.",
+        "invalidNumber": "Inserisci un numero intero maggiore di zero.",
+        "resetRules": "Ripristina regole"
+      },
       "rosterTitle": "Elenco dei giocatori",
       "playerCountLabel": "Numero di giocatori",
+      "autofillPlayers": "Compila automaticamente i giocatori",
       "playerCountError": "Inserisci un numero intero da 2 a 50.",
       "playerLabel": "Giocatore {{number}}"
     }

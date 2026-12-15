@@ -21,7 +21,9 @@
         "body": "Körper",
         "mind": "Verstand",
         "luck": "Glück",
-        "imageError": "Das Bild konnte nicht geladen werden."
+        "imageError": "Das Bild konnte nicht geladen werden.",
+        "skillBudget": "Verbleibende Fähigkeitspunkte: {{remaining}} von {{limit}}",
+        "skillBudgetExceeded": "Verteile {{points}} Punkte weniger, um das Limit dieser Welt einzuhalten."
       }
     }
   },
@@ -70,15 +72,33 @@
       "setupDescription": "Wähle eine Welt und passe dein Teilnehmerfeld an. Die Simulation ist geplant.",
       "worldLabel": "Weltvorlage",
       "worldPlaceholder": "Welt auswählen",
-      "sampleWorld": "Angry Games",
       "importLabel": "Eigene Regeln importieren (JSON)",
       "worldStatus": {
         "loading": "Weltvorlagen werden geladen…",
+        "partial": "Einige Weltvorlagen konnten nicht geladen werden.",
         "error": "Weltvorlagen sind derzeit nicht verfügbar. Du kannst weiterhin eigene Regeln importieren."
       },
-      "importError": "Wähle eine lesbare JSON-Datei, die ein Objekt enthält.",
+      "importError": "Wähle eine gültige JSON-Datei für die Welt.",
+      "worldSummary": {
+        "title": "Regeln für {{name}}",
+        "catalog": "Ereignisse: {{events}} · Gegenstände: {{items}}",
+        "cooperation": "Zusammenarbeit",
+        "inventory": "Inventar",
+        "health": "Start-LP",
+        "healing": "Heilung",
+        "itemTrading": "Gegenstandstausch",
+        "inventoryLimit": "Inventarlimit",
+        "skillPointLimit": "Limit für Fähigkeitspunkte",
+        "unlimited": "Unbegrenzt",
+        "editableRules": "Regeln bearbeiten",
+        "setupOnly": "Änderungen gelten für diese Einrichtung. Lass optionale Limits leer, wenn es keine Begrenzung geben soll.",
+        "tradingRequires": "Für den Gegenstandstausch müssen Zusammenarbeit und Inventar aktiv sein.",
+        "invalidNumber": "Gib eine ganze Zahl größer als null ein.",
+        "resetRules": "Regeln zurücksetzen"
+      },
       "rosterTitle": "Teilnehmerfeld",
       "playerCountLabel": "Spieleranzahl",
+      "autofillPlayers": "Spieler automatisch ausfüllen",
       "playerCountError": "Gib eine ganze Zahl zwischen 2 und 50 ein.",
       "playerLabel": "Spieler {{number}}"
     }
